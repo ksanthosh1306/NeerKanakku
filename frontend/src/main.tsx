@@ -1,3 +1,4 @@
+import { hosted } from "./hosted";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -132,8 +133,11 @@ function App() {
   async function post(path: string, data: any) {
     try {
       error("");
-      await api(path, data);
-      await refresh();
+      const result = await api(path, data);
+      if (hosted) {
+        set(result);
+        fail("");
+      } else await refresh();
       return true;
     } catch (e: any) {
       error(e.message);
@@ -143,16 +147,29 @@ function App() {
   useEffect(() => {
     set(undefined);
     refresh();
-    const stream = new EventSource("/api/live");
-    stream.onmessage = refresh;
-    const poll = setInterval(refresh, 6000);
+    const stream = hosted ? null : new EventSource("/api/live");
+    if (stream) stream.onmessage = refresh;
+    const poll = hosted ? undefined : setInterval(refresh, 6000);
     window.onhashchange = () =>
       nav(decodeURIComponent(location.hash.slice(1)) || "Overview");
     return () => {
-      stream.close();
+      stream?.close();
       clearInterval(poll);
     };
   }, [source]);
+  useEffect(() => {
+    if (!hosted || !s?.running || err || failed) return;
+    const speed = s.control.speed;
+    const timer = setTimeout(
+      () =>
+        post("control", {
+          action: "Advance",
+          minutes: Math.max(1, Math.ceil(speed / 2)),
+        }),
+      speed === 1 ? 2000 : 1000,
+    );
+    return () => clearTimeout(timer);
+  }, [s, err, failed]);
   if (!s || s.source !== source)
     return (
       <div className="loading">{failed || "Connecting to NeerKanakku…"}</div>
@@ -234,7 +251,9 @@ function App() {
           <strong>NK</strong>
           <div>
             {ta ? "இயக்குநர்" : "Demo operator"}
-            <small>NK-P001 • {ta ? "உள்ளூர்" : "Local"}</small>
+            <small>
+              NK-P001 • {hosted ? "Browser demo" : ta ? "உள்ளூர்" : "Local"}
+            </small>
           </div>
         </div>
       </aside>
@@ -268,6 +287,12 @@ function App() {
           </button>
         </header>
         <article>
+          {hosted && (
+            <small>
+              Interactive simulation • Changes stay in this tab. Use fictional
+              names and notes only.
+            </small>
+          )}
           {(err || failed) && (
             <div className="error" role="alert">
               {err || failed}

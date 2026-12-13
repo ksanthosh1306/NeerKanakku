@@ -1,3 +1,4 @@
+import { hosted } from "./hosted";
 import React, { useState, useEffect } from "react";
 import { ArrowRight, Download, Printer } from "lucide-react";
 import {
@@ -71,7 +72,26 @@ function MapView({ s, b, source, hydro }: any) {
       }
       extra={
         !hydro && (
-          <a href={"/api/geojson?source=" + source} download="network.geojson">
+          <a
+            onClick={
+              hosted
+                ? async (e) => {
+                    e.preventDefault();
+                    const a = document.createElement("a");
+                    a.href = URL.createObjectURL(
+                      new Blob([JSON.stringify(await api("geojson"))], {
+                        type: "application/geo+json",
+                      }),
+                    );
+                    a.download = "network.geojson";
+                    a.click();
+                    URL.revokeObjectURL(a.href);
+                  }
+                : undefined
+            }
+            href={hosted ? "#" : "/api/geojson?source=" + source}
+            download="network.geojson"
+          >
             GeoJSON ↓
           </a>
         )
@@ -715,7 +735,7 @@ function Settings({ s, post, choose, source, language, sim }: any) {
     <Panel title="NK-P001 • local operator">
       <div className="buttons">
         <Select
-          list={["SIMULATED", "HARDWARE", "IMPORTED"]}
+          list={hosted ? ["SIMULATED"] : ["SIMULATED", "HARDWARE", "IMPORTED"]}
           value={source}
           set={choose}
         />

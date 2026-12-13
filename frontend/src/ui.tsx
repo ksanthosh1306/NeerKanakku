@@ -1,3 +1,4 @@
+import { hosted, request } from "./hosted";
 import React, { useState, useEffect } from "react";
 import {
   ResponsiveContainer,
@@ -20,6 +21,7 @@ export const fmt = (n: any, d = 1) =>
 export const time = (s: string) => s?.slice(11, 16);
 export const pct = (n: number) => fmt(n * 100) + "%";
 export async function api(path: string, data?: any) {
+  if (hosted) return request(path, data);
   const r = await fetch(
     "/api/" + path,
     data

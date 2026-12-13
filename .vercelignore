@@ -1,0 +1,14 @@
+docs/
+tests/
+hardware/
+scripts/
+.github/
+.local/
+.venv/
+*.db*
+*.pptx
+*.pdf
+*.env
+*.log
+simulation/hydraulic.py
+backend/requirements.txt

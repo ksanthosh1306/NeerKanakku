@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix frontend ci",
+  "buildCommand": "VITE_PUBLIC_DEMO=1 npm --prefix frontend run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{backend/migrations/001.sql,evaluation/results/metrics.json,evaluation/results/hydraulics.json}"
+    }
+  }
+}

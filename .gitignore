@@ -20,3 +20,4 @@ dist/
 *.inp
 *.tmp
 .ruff_cache/
+.vercel/
