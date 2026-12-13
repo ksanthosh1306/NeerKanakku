@@ -75,6 +75,9 @@ class Demo:
         self.run=newrun('SIMULATED',c)
         self.age=0
         self.running=False
+        self.p.step=-1
+        initial,_=self.p.tick()
+        self.m.process([Packet(**p) for p in initial[0]])
         self.advance(96)
     def advance(self,n):
         for _ in range(n):
@@ -182,4 +185,113 @@ def control(a:Control):
         audit(demo.run,dict(step=demo.p.step,**a.model_dump()))
         demo.save()
         return dict(run=demo.run,step=demo.p.step)
+
+STAGES=['Open','Acknowledged','Assigned','Investigating','Cause identified','Corrective action','Monitoring','Verified','Closed']
+class Work(Strict):
+    owner:str=Field(min_length=1,max_length=60)
+    notes:str=Field(min_length=1,max_length=500)
+    status:str
+@app.post('/api/work/{id}')
+def work(id:int,w:Work):
+    with lock,db:
+        rows=query('select * from alerts where id=? and run=?',id,demo.run)
+        if not rows:raise HTTPException(404,'Unknown inspection')
+        row=rows[0]
+        if row['status']=='Closed' or STAGES[STAGES.index(row['status'])+1]!=w.status:raise HTTPException(409,'Follow the inspection sequence')
+        after=row['after']
+        info=json.loads(row['info'])
+        if w.status=='Verified' and info['category'] in ('Suspected loss','Critical'):
+            before=history(demo.run,1,'0000',row['stamp']+'Z')[0]
+            zone=ZONES.index(row['asset'])
+            sample=history(demo.run,3)
+            observed=[b['zones'][zone] for b in sample if b['time']>row['stamp'] and b['phase']==before['phase']]
+            ref=before['zones'][zone]['outflow']
+            if demo.p.buffer or len(observed)<3 or any(not z['valid'] or abs(z['residual'])>z['bound'] or abs(z['outflow']-ref)>.35*ref for z in observed):
+                raise HTTPException(409,'Need three valid comparable distribution minutes within bounds after repair')
+            after=sum(z['residual'] for z in observed)/3
+        db.execute('update alerts set owner=?,notes=?,status=?,after=? where id=?',(w.owner,w.notes,w.status,after,id))
+        audit(demo.run,dict(alert=id,**w.model_dump()))
+        return w
+def alerts(run,start='0000',end='9999'):
+    return [{**a,**json.loads(a.pop('info'))} for a in query('select * from alerts where run=? and stamp>=? and stamp<? order by id desc',run,start,end)]
+def aggregate(items):
+    result={k:sum(b[k] for b in items) for k in ['inflow','outflow','delta','residual','delivered','bound']}
+    return dict(**result,minutes=len(items),valid=bool(items) and all(b['valid'] for b in items))
+def reports(run,start,end):
+    cycles,days,zones,health={},{},{},{}
+    for b in history(run,-1,start,end):
+        stamp=(datetime.fromisoformat(b['time'])-timedelta(minutes=1))
+        cycles.setdefault(stamp.strftime('%Y-%m-%d %H:00'),[]).append(b)
+        days.setdefault(str(stamp.date()),[]).append(b)
+        for z in b['zones']:zones.setdefault(z['id'],[]).append(dict(z,delivered=z['inflow']))
+        for s,h in b['health'].items():
+            r=health.setdefault(s,dict(sensor=s,healthy=0,total=0))
+            r['total']+=1
+            r['healthy']+=h=='Healthy'
+    def period(groups,size):
+        return [dict(period=k,**aggregate(v),complete=len(v)==size,pump1=sum(t['tanks'][0]['run'] for t in v),pump2=sum(t['tanks'][1]['run'] for t in v)) for k,v in reversed(list(groups.items()))]
+    return dict(Daily=period(days,1440),Cycles=period(cycles,60),Zones=[dict(zone=k,**aggregate(v)) for k,v in zones.items()],
+        Sensors=list(health.values()),Maintenance=[{k:a[k] for k in ['time','asset','category','status','owner','notes','residual','after']} for a in alerts(run,start,end)])
+Source=Literal['SIMULATED','HARDWARE','IMPORTED']
+def selected(source):return demo.run if source=='SIMULATED' else external(source)
+@app.get('/api/reports')
+def report(start:date=date(2026,12,13),end:date=date(2026,12,13),source:Source='SIMULATED'):
+    if start>end or end==date.max:raise HTTPException(422,'Check date range')
+    with lock:return reports(selected(source),str(start)+'T00:01',str(end+timedelta(days=1))+'T00:01')
+@app.get('/api/readings/{sensor}')
+def readings(sensor:str,source:Source='SIMULATED',limit:int=Query(120,ge=1,le=1440)):
+    with lock:return [dict(**json.loads(a['packet']),health=a['health']) for a in reversed(query('select * from telemetry where run=? and sensor=? order by stamp desc limit ?',selected(source),sensor,limit))]
+@app.get('/api/geojson')
+def network(source:Source='SIMULATED'):
+    return geo(demo.c if source=='SIMULATED' else Settings())
+@app.get('/api/studies/{name}')
+def studies(name:Literal['hydraulics','metrics']):
+    path=Path('evaluation/results/'+name+'.json')
+    return json.loads(path.read_text()) if path.exists() else None
+@app.get('/api/health')
+def health():return {'status':'ok','user':'Local demo operator'}
+@app.get('/api/state')
+def state(source:Source='SIMULATED'):
+    with lock:
+        run=selected(source)
+        sim=source=='SIMULATED'
+        c=demo.c if sim else Settings()
+        hist=history(run)
+        b=hist[-1] if hist else None
+        now=START+timedelta(minutes=demo.p.step) if sim else datetime.now(START.tzinfo)
+        stale=not b or (now-datetime.fromisoformat(b['time'])).total_seconds()>120 or bool(sim and demo.p.buffer)
+        sensors=[dict(**json.loads(r['packet']),health='Offline' if stale else b['health'][r['sensor']]) for r in query('select sensor,packet,max(seq) from telemetry where run=? group by sensor',run)]
+        day=str((now-timedelta(minutes=1)).date())
+        totals=query("""select sum(json_extract(record,'$.inflow')) as pumped,count(*) as minutes,
+            sum(json_extract(record,'$.delivered')) as delivered,sum(json_extract(record,'$.outflow')) as consumed,
+            sum(json_extract(record,'$.residual')) as residual,sum(json_extract(record,'$.bound')) as bound,
+            min(json_extract(record,'$.valid')) as valid from balances where run=? and stamp>=?""",run,day+'T00:01')[0]
+        return dict(run=run,source=source,settings=c.model_dump(),current=b,history=[{k:r[k] for k in ('time','stored','inflow','delivered','outflow','residual','bound','valid')} for r in hist],
+            totals=totals,sensors=sensors,alerts=alerts(run),stages=STAGES,assets=graph(c),stale=stale,
+            now=now.isoformat(),control=demo.control.model_dump() if sim else None,running=sim and demo.running,
+            buffered=sum(map(len,demo.p.buffer)) if sim else 0,age=demo.age if sim else 0,scenarios=SCENARIOS,
+            events=query('select * from audit where run=? order by id desc limit 12',run))
+@app.get('/api/live')
+async def live():
+    async def messages():
+        last=None
+        while True:
+            current=(demo.run,demo.p.step,demo.running,db.total_changes)
+            if last!=current:
+                yield f'data: {demo.p.step}\n\n'
+                last=current
+            await asyncio.sleep(1)
+    return StreamingResponse(messages(),media_type='text/event-stream')
+@app.get('/api/district')
+def district():
+    result=[]
+    for i in [2,3]:
+        c=Settings(homes=[80+i*10]*5,seed=i)
+        p,m=Plant(c),Monitor(c)
+        for n in range(25):
+            batch,_=p.tick('Leak' if i==3 else 'Normal')
+            b=m.process([Packet(**v) for v in batch[0]])
+        result.append(dict(id=f'NK-P00{i}',homes=sum(c.homes),delivered=b['delivered'],quality=b['completeness'],flags=sum(z['detected'] for z in b['zones']),pending=len(m.last)))
+    return result
+if Path('frontend/dist').exists():app.mount('/',StaticFiles(directory='frontend/dist',html=True),name='ui')
 

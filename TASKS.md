@@ -5,7 +5,7 @@
 - [x] 3 Implement accounting and sampling
 - [x] 4 Implement uncertainty and detection
 - [x] 5 Run hydraulic studies
-- [ ] 6 Integrate API and persistence
+- [x] 6 Integrate API and persistence
 - [ ] 7 Build operator interface
 - [ ] 8 Integrate scenarios and maintenance
 - [ ] 9 Run tests and experiments
