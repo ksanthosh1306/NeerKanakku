@@ -84,9 +84,11 @@ class Monitor:
         alerts = []
 
         def issue(key, label, reason, action, alternative, severity="Warning", b=None):
-            if self.step - self.last.get((key, label), -1000) < c.cooldown:
+            # Changing severity within a loss episode must not create a second ticket.
+            category = "Suspected loss" if label == "Critical" else label
+            if self.step - self.last.get((key, category), -1000) < c.cooldown:
                 return
-            self.last[key, label] = self.step
+            self.last[key, category] = self.step
             alerts.append(
                 dict(
                     asset=key,

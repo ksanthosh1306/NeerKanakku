@@ -100,6 +100,8 @@ const icons = [
   BookOpen,
 ];
 function App() {
+  const activeSource = React.useRef("SIMULATED");
+
   const [s, set] = useState<any>(),
     [err, error] = useState(""),
     [failed, fail] = useState(""),
@@ -109,6 +111,7 @@ function App() {
     [source, choose] = useState("SIMULATED"),
     [zone, pick] = useState("Z2"),
     [range, period] = useState("60 min");
+  activeSource.current = source;
   const go = (x: string) => {
     location.hash = x;
     nav(x);
@@ -118,7 +121,9 @@ function App() {
   };
   async function refresh() {
     try {
-      set(await api("state?source=" + source));
+      const snapshot = await api("state?source=" + source);
+      if (activeSource.current !== snapshot.source) return;
+      set(snapshot);
       fail("");
     } catch (e: any) {
       fail(e.message);
@@ -148,7 +153,7 @@ function App() {
       clearInterval(poll);
     };
   }, [source]);
-  if (!s)
+  if (!s || s.source !== source)
     return (
       <div className="loading">{failed || "Connecting to NeerKanakku…"}</div>
     );
@@ -161,6 +166,7 @@ function App() {
   const pending = s.alerts.filter((a: any) => a.status !== "Closed").length;
   const run = () => post("control", { action: s.running ? "Pause" : "Start" });
   const language = () => {
+    document.documentElement.lang = ta ? "en" : "ta";
     localStorage.lang = ta ? "en" : "ta";
     lang(!ta);
   };

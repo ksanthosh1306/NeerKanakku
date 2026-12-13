@@ -10,6 +10,6 @@
 - [x] 8 Integrate scenarios and maintenance
 - [x] 9 Run tests and experiments
 - [x] 10 Document and capture
-- [ ] 11 Publish and verify GitHub
-- [ ] 12 Update submission after remote verification
+- [x] 11 Publish and verify GitHub
+- [x] 12 Update submission after remote verification
 - [x] 13 Record demo

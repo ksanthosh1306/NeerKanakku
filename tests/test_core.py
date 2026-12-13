@@ -164,3 +164,14 @@ def test_hydraulics():
     assert h["Leak"][1]["flow"]["J1_VZ2"] > h["Normal"][1]["flow"]["J1_VZ2"]
     assert abs(h["Valve closed"][1]["demand"]["Z2"]) < 0.01
     assert h["Pump outage"][1]["flow"]["pumpP1"] == 0
+
+def test_severity_change_respects_same_cooldown():
+    c = Settings()
+    plant, monitor = Plant(c), Monitor(c)
+    tickets = []
+    for n in range(20):
+        packets, _ = plant.tick("Normal" if n < 10 else "Leak", percent=15 if n < 15 else 30)
+        row = monitor.process([Packet(**v) for v in packets[0]])
+        tickets.extend(a for a in row["alerts"] if a["asset"] == "Z2")
+    assert row["zones"][1]["status"] == "Critical"
+    assert len(tickets) == 1

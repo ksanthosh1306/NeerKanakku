@@ -32,15 +32,15 @@ expected. The shaded interval shows the uncertainty allowance.
 
 9
 00:00:57,000 --> 00:01:02,000
-Choose Leak, Z2, 15%, Apply scenario and Advance five minutes. This adds fifteen
+Choose a 15% leak in Z2. Apply it and advance five minutes.
 
 10
 00:01:02,000 --> 00:01:07,000
-litres for every hundred litres of actual demand. The detector only sees meter
+This adds fifteen litres for every hundred litres of actual demand.
 
 11
 00:01:07,000 --> 00:01:13,000
-packets.
+The detector only sees meter packets.
 
 12
 00:01:13,000 --> 00:01:23,000
@@ -64,15 +64,15 @@ checks three comparable intervals against the bound before closure.
 
 17
 00:02:08,000 --> 00:02:15,000
-Separate complete cycles from interim totals. Across 200 simulations the detector
+Separate complete cycles from interim totals.
 
 18
 00:02:15,000 --> 00:02:22,000
-found 60 of 70 affected zones. It missed the smallest leaks and flagged ten biased
+Across 200 simulations the detector found 60 of 70 affected zones.
 
 19
 00:02:22,000 --> 00:02:29,000
-meters.
+It missed the smallest leaks and flagged ten biased meters.
 
 20
 00:02:29,000 --> 00:02:37,000

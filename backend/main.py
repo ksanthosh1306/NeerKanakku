@@ -188,7 +188,11 @@ with db:
 
 def authenticate(key):
     expected = os.getenv("NK_DEVICE_KEY")
-    if not expected or not key or not secrets.compare_digest(key, expected):
+    if (
+        not expected
+        or not isinstance(key, str)
+        or not secrets.compare_digest(key.encode(), expected.encode())
+    ):
         raise HTTPException(401, "Device access disabled or key invalid")
 
 
@@ -354,6 +358,7 @@ def control(a: Control):
         else:
             if a.action == "Repair":
                 a.scenario = "Normal"
+                a.speed = demo.control.speed
             demo.control = a
             demo.age = 0
             demo.advance(1)

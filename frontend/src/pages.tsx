@@ -18,7 +18,7 @@ import {
 } from "./ui";
 const ids = ["Z1", "Z2", "Z3", "Z4", "Z5"];
 const unique = (a: any[]) => ["All", ...new Set(a)];
-const unit = (x: any) => fmt(x, 2) + " L";
+const unit = (x: any) => (x == null ? "—" : fmt(x, 2) + " L");
 function Evidence({ z }: any) {
   return (
     <>
@@ -199,13 +199,36 @@ function MapView({ s, b, source, hydro }: any) {
     </Panel>
   );
 }
-function Simulator({ s, b, post, sim, go, ta }: any) {
+const scenarioTamil: Record<string, string> = {
+  Normal: "இயல்பு",
+  Leak: "கசிவு",
+  "Multiple leaks": "பல கசிவுகள்",
+  "Demand surge": "தேவை அதிகரிப்பு",
+  Overflow: "நிரம்பி வழிதல்",
+  "Pump outage": "பம்ப் பழுது",
+  "Source shortage": "நீர் பற்றாக்குறை",
+  "Valve closed": "வால்வு மூடல்",
+  Offline: "உணரி துண்டிப்பு",
+  Missing: "தரவு விடுபாடு",
+  Noise: "அளவீட்டு இரைச்சல்",
+  Bias: "நிலையான பிழை",
+  Drift: "அளவீட்டு விலகல்",
+  Outage: "தொடர்பு துண்டிப்பு",
+  Flatline: "மாறாத அளவீடு",
+  Intermittent: "இடைவெளி விநியோகம்",
+};
+function Simulator({ s, b, post, sim, go, ta, pick }: any) {
   const [form, set] = useState(s.control),
     [minutes, setMin] = useState(5);
   if (!sim)
     return <Panel title="Virtual controls disabled for external sources" />;
   const send = (action: string, x = {}) =>
-    post("control", { ...form, minutes, action, ...x });
+    post(
+      "control",
+      action === "Apply"
+        ? { ...form, action }
+        : { action, ...x, ...(action === "Advance" ? { minutes } : {}) },
+    );
   const field = (k: string, label: string) => (
     <Field
       label={label}
@@ -226,24 +249,24 @@ function Simulator({ s, b, post, sim, go, ta }: any) {
               className={form.scenario === v ? "primary" : ""}
               onClick={() => set({ ...form, scenario: v })}
             >
-              {v}
+              {ta ? scenarioTamil[v] : v}
             </button>
           ))}
         </div>
         <div className="form">
           <label>
-            Zone
+            {ta ? "மண்டலம்" : "Zone"}
             <Select
               list={ids}
               value={form.zone}
               set={(zone: string) => set({ ...form, zone })}
             />
           </label>
-          {field("percent", "Leak % of use")}
-          {field("surge", "Demand increase %")}
-          {field("duration", "Duration (min)")}
+          {field("percent", ta ? "கசிவு %" : "Leak % of use")}
+          {field("surge", ta ? "தேவை அதிகரிப்பு %" : "Demand increase %")}
+          {field("duration", ta ? "காலம் (நிமி)" : "Duration (min)")}
           <label>
-            Speed
+            {ta ? "வேகம்" : "Speed"}
             <Select
               list={[1, 2, 5, 10]}
               value={form.speed}
@@ -264,7 +287,7 @@ function Simulator({ s, b, post, sim, go, ta }: any) {
               set({ ...form, scenario: "Normal" });
             }}
           >
-            Repair & reconnect
+            {ta ? "பழுதுபார்த்து இணை" : "Repair & reconnect"}
           </button>
           <button
             onClick={() => {
@@ -272,10 +295,16 @@ function Simulator({ s, b, post, sim, go, ta }: any) {
               set({ ...form, scenario: "Normal", speed: 1 });
             }}
           >
-            Reset run
+            {ta ? "மீட்டமை" : "Reset run"}
           </button>
-          <Field label="Minutes" value={minutes} set={setMin} />
-          <button onClick={() => send("Advance")}>Advance</button>
+          <Field
+            label={ta ? "நிமிடங்கள்" : "Minutes"}
+            value={minutes}
+            set={setMin}
+          />
+          <button onClick={() => send("Advance")}>
+            {ta ? "முன்னேற்று" : "Advance"}
+          </button>
         </div>
         <p>
           Applying advances one minute. Start runs continuously. Overflow may
@@ -284,7 +313,7 @@ function Simulator({ s, b, post, sim, go, ta }: any) {
       </Panel>
       <div className="grid">
         <Panel
-          title="Operator observations"
+          title={ta ? "கண்காணிப்பு" : "Operator observations"}
           extra={
             <button onClick={() => go("Alerts")}>
               Alerts <ArrowRight />
@@ -295,10 +324,17 @@ function Simulator({ s, b, post, sim, go, ta }: any) {
             {b.phase} • {s.buffered} packets buffered • {pct(b.completeness)}{" "}
             healthy at last interval
           </p>
-          <Zones b={b} pick={() => go("Zones")} />
+          <Zones
+            b={b}
+            ta={ta}
+            pick={(id: string) => {
+              pick(id);
+              go("Zones");
+            }}
+          />
         </Panel>
-        <Panel title="Simulation inputs">
-          <h2>{s.control.scenario}</h2>
+        <Panel title={ta ? "உருவகப்படுத்தல் உள்ளீடுகள்" : "Simulation inputs"}>
+          <h2>{ta ? scenarioTamil[s.control.scenario] : s.control.scenario}</h2>
           <p>
             {s.control.zone} • {s.age} min elapsed
           </p>
