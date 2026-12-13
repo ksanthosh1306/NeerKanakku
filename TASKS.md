@@ -6,8 +6,8 @@
 - [x] 4 Implement uncertainty and detection
 - [x] 5 Run hydraulic studies
 - [x] 6 Integrate API and persistence
-- [ ] 7 Build operator interface
-- [ ] 8 Integrate scenarios and maintenance
+- [x] 7 Build operator interface
+- [x] 8 Integrate scenarios and maintenance
 - [ ] 9 Run tests and experiments
 - [ ] 10 Document and capture
 - [ ] 11 Publish and verify GitHub
