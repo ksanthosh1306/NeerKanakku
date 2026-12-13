@@ -1,0 +1,15 @@
+# Submission checklist
+- [x] 0 Inspect workspace and tools
+- [x] 1 Scaffold application
+- [ ] 2 Model network and observations
+- [ ] 3 Implement accounting and sampling
+- [ ] 4 Implement uncertainty and detection
+- [ ] 5 Run hydraulic studies
+- [ ] 6 Integrate API and persistence
+- [ ] 7 Build operator interface
+- [ ] 8 Integrate scenarios and maintenance
+- [ ] 9 Run tests and experiments
+- [ ] 10 Document and capture
+- [ ] 11 Publish and verify GitHub
+- [ ] 12 Update submission after remote verification
+- [ ] 13 Record demo
