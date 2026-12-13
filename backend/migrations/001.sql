@@ -1,0 +1,11 @@
+PRAGMA foreign_keys=ON;
+PRAGMA journal_mode=WAL;
+CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY, source TEXT, settings TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS sensors(source TEXT,id TEXT,device TEXT,calibration TEXT,PRIMARY KEY(source,id));
+CREATE TABLE IF NOT EXISTS telemetry(run INTEGER REFERENCES runs, sensor TEXT, seq INTEGER, stamp TEXT, packet TEXT, health TEXT, PRIMARY KEY(run,sensor,seq), UNIQUE(run,sensor,stamp));
+CREATE INDEX IF NOT EXISTS timeline ON telemetry(run,stamp);
+CREATE TABLE IF NOT EXISTS balances(run INTEGER REFERENCES runs, stamp TEXT, cycle INTEGER, record TEXT, PRIMARY KEY(run,stamp));
+CREATE TABLE IF NOT EXISTS alerts(id INTEGER PRIMARY KEY, run INTEGER REFERENCES runs, stamp TEXT, asset TEXT, info TEXT, status TEXT DEFAULT 'Open', owner TEXT DEFAULT '', notes TEXT DEFAULT '', after REAL);
+CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,run INTEGER REFERENCES runs,event TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS checkpoint(id INTEGER PRIMARY KEY, state TEXT);
+PRAGMA user_version=1;

@@ -136,7 +136,8 @@ class Monitor:
         def transfer(a,b,valid):return balance(a,b,0,[a*c.noise,b*c.noise],.007*(a+b)+1,valid)
         self.previous,self.health=rows,health
         return dict(**total,time=stamp.isoformat(),phase='Filling' if k<5 else 'Distribution' if active else 'Rest',
-            cycle=(stamp.timestamp()-60)//3600,stored=sum(t['level'] for t in tanks),delivered=delivered,
+            cycle=int((stamp.timestamp()+19800-60)//3600),stored=sum(t['level'] for t in tanks),delivered=delivered,
             completeness=complete,zones=zones,tanks=tanks,health=health,alerts=alerts,
             source=transfer(src,intake,ok(['S1','S2','S3','In-T1','In-T2'])),
             network=transfer(delivered,sum(z['inflow'] for z in zones),ok(['Out-T1','Out-T2']+ZONES)))
+

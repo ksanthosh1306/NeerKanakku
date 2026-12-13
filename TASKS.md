@@ -1,10 +1,10 @@
 # Submission checklist
 - [x] 0 Inspect workspace and tools
 - [x] 1 Scaffold application
-- [ ] 2 Model network and observations
-- [ ] 3 Implement accounting and sampling
-- [ ] 4 Implement uncertainty and detection
-- [ ] 5 Run hydraulic studies
+- [x] 2 Model network and observations
+- [x] 3 Implement accounting and sampling
+- [x] 4 Implement uncertainty and detection
+- [x] 5 Run hydraulic studies
 - [ ] 6 Integrate API and persistence
 - [ ] 7 Build operator interface
 - [ ] 8 Integrate scenarios and maintenance
