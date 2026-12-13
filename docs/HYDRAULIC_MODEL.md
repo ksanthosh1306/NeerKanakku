@@ -1,0 +1,4 @@
+# Independent hydraulic studies
+Run python -m simulation.hydraulic from the project root. WNTR 1.3.2 writes a temporary EPANET model and invokes EPANET 2.2. The reference topology has three fixed-head sources at 24 m, two pumps with head curves, elevated tanks of diameter 2.76 m, 400 m links, five throttle valves and five pressure-dependent demand points requiring 12 m. The 60-minute simulation reports every five minutes and changes demand every 15 minutes.
+
+Compare normal, a pressure-dependent emitter upstream of Z2, 50% higher Z2 demand, both pumps off, and Z2 isolated. JSON contains pressures and levels in metres and flows in L/min. The emitter approximates 15% at 20.25 m head. Results represent illustrative parameters. The interactive clock uses the mass-conserving full-pipe volume model for speed. It does not invoke EPANET per tick. Neither study validates water hammer, trapped air or drain and refill dynamics.

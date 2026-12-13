@@ -1,0 +1,6 @@
+# Positive CUSUM
+For an eligible zone with R above its bound, update S = max(0, S + (R−bound)/max(u,0.1) − k). Otherwise reset S and the streak. Defaults are k = 0.5, h = 6 and three consecutive exceedances. Require valid branch and sample telemetry, distribution past its first minute and more than 1 L incoming. A ten-minute cooldown applies per boundary and category. Critical means a detected discrepancy exceeds 15% of measured inflow.
+
+Calibration on seeds 0–4 compared three joint settings. The middle setting prevented flatline alarms in those cases with shorter delays than the strictest. Held-out scenarios include a constant unflagged bias. The detector cannot resolve that ambiguity by residual alone.
+
+Zero flow with a pump request suggests pump failure. Weak inflow with drawdown suggests shortage. Inflow with near-full storage and a positive excess suggests overflow. Sample-supported use above 0.417 L/home/min triggers demand review. Quality flags identify simulated noise and drift. Missing data, counter decreases, sequence gaps and repeated positive zone values degrade health. Operators should cross-check calibration and unmetered use. Acknowledgment and assignment precede investigation. Zone loss verification requires three recent valid distribution intervals within bounds and within 35% of the original estimated consumption.

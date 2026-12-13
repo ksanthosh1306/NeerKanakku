@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:06,000
+How much of the water a Panchayat pumps reaches its households? NeerKanakku compares
+
+2
+00:00:06,000 --> 00:00:13,000
+supply with storage and estimated consumption. All data here are simulated.
+
+3
+00:00:13,000 --> 00:00:19,000
+Three sources feed two tanks and five zones. Each branch has an inlet meter and two
+
+4
+00:00:19,000 --> 00:00:26,000
+groups of sample households. Operators can export the synthetic layout as GeoJSON.
+
+5
+00:00:26,000 --> 00:00:35,000
+Follow the changing tank volumes. Every minute the same validation rules check the
+
+6
+00:00:35,000 --> 00:00:45,000
+measurements, their timestamps and their calibration records.
+
+7
+00:00:45,000 --> 00:00:51,000
+Subtract household use and storage change from source intake. Small residuals are
+
+8
+00:00:51,000 --> 00:00:57,000
+expected. The shaded interval shows the uncertainty allowance.
+
+9
+00:00:57,000 --> 00:01:02,000
+Choose Leak, Z2, 15%, Apply scenario and Advance five minutes. This adds fifteen
+
+10
+00:01:02,000 --> 00:01:07,000
+litres for every hundred litres of actual demand. The detector only sees meter
+
+11
+00:01:07,000 --> 00:01:13,000
+packets.
+
+12
+00:01:13,000 --> 00:01:23,000
+East Grove stays above its bound. The cumulative score flags that branch for
+
+13
+00:01:23,000 --> 00:01:34,000
+inspection. Meter bias or unrecorded use could produce similar evidence.
+
+14
+00:01:34,000 --> 00:01:45,000
+Assign the alert and record the inspection. After corrective action, select Repair and
+
+15
+00:01:45,000 --> 00:01:56,000
+reconnect in Simulator. Advance five minutes. Return to Maintenance. Verification
+
+16
+00:01:56,000 --> 00:02:08,000
+checks three comparable intervals against the bound before closure.
+
+17
+00:02:08,000 --> 00:02:15,000
+Separate complete cycles from interim totals. Across 200 simulations the detector
+
+18
+00:02:15,000 --> 00:02:22,000
+found 60 of 70 affected zones. It missed the smallest leaks and flagged ten biased
+
+19
+00:02:22,000 --> 00:02:29,000
+meters.
+
+20
+00:02:29,000 --> 00:02:37,000
+EPANET provides separate pressure studies. Two synthetic snapshots illustrate how a
+
+21
+00:02:37,000 --> 00:02:46,000
+district could compare service and data quality.
+
+22
+00:02:46,000 --> 00:02:53,000
+The private repository contains the software and ESP32 contract. Bench calibration and
+
+23
+00:02:53,000 --> 00:03:00,000
+a field pilot come next. NeerKanakku. Every Litre Accounted For.

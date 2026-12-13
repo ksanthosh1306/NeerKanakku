@@ -1,0 +1,4 @@
+# Local deployment
+Follow the [README](../README.md). SQLite requires write access to the working directory. Run one process without reload for demonstrations. /api/health checks availability. /docs lists routes. The server reads environment variables at startup. The example file documents names only. Avoid real operator names in the demo database.
+
+Rebuild after UI changes. Restart the server if the build directory was absent at startup. The source selector changes operational data only. Validation and hydraulics use fixed simulations. No paid resources, public deployment or container service were configured. Public use requires authentication on the dashboard and virtual controls, per-device credentials, tenant access control, backups and load testing. Migrate time-series and spatial data to PostgreSQL/PostGIS before a district rollout.

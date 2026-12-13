@@ -1,0 +1,6 @@
+# Measurement model
+All coefficients are synthetic engineering assumptions. Independent noise uses standard deviations of 0.3% of flow by default and 0.45 L per tank observation. For each group multiply estimated volume by the root sum of squared relative meter noise and 0.08² × (1−m/N)/m. This approximates finite-population sampling uncertainty assuming random coverage and 8% household variability.
+
+Combine independent standard uncertainties in quadrature. Two tanks with two endpoints each contribute 0.9 L combined. Expand by two and add a conservative 0.7% of absolute input plus output volumes for calibration and timing. Add fixed allowances of 0.2 L per zone, 0.5 L per tank, 1 L per transfer or 2 L overall for unresolved alignment and pipe effects. These are design bounds without a calibrated confidence level. Sum bounds across historical intervals to avoid assuming systematic errors cancel.
+
+The chart compares R with ±bound around zero. The ledger interval is R ± bound. Completeness is the healthy channel fraction. Missing or suspect data invalidate affected balances. A source interruption can leave a branch measurable. A communication outage freezes the last observed balance with a stale warning until recovery.

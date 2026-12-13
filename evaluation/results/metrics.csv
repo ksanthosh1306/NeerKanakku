@@ -1,0 +1,4 @@
+method,TP,FP,FN,TN,precision,recall,F1,falseRate,latency,exactZones
+Fixed 4 L,60,40,10,890,0.6,0.8571,0.7059,0.043,1.7167,0.8333
+Positive R,70,910,0,20,0.0714,1.0,0.1333,0.9785,1.0,0.0
+Bound + CUSUM,60,10,10,920,0.8571,0.8571,0.8571,0.0108,3.0667,0.8333

@@ -19,3 +19,4 @@ dist/
 *.bin
 *.inp
 *.tmp
+.ruff_cache/

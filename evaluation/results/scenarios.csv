@@ -1,0 +1,21 @@
+scenario,hits,missed,false,latency,completeness
+Normal,0,0,0,,1.0
+Leak 5,0,10,0,,1.0
+Leak 10,10,0,0,3.4,1.0
+Leak 15,10,0,0,3.0,1.0
+Leak 20,10,0,0,3.0,1.0
+Multiple leaks,20,0,0,3.0,1.0
+Demand surge,0,0,0,,1.0
+Overflow,0,0,0,,1.0
+Noise,0,0,0,,0.9615
+Bias,0,0,10,,1.0
+Drift,0,0,0,,0.9679
+Offline,0,0,0,,0.9615
+Missing,0,0,0,,0.9872
+Outage,0,0,0,,0.5
+Pump outage,0,0,0,,1.0
+Intermittent,0,0,0,,1.0
+Repair,10,0,0,3.0,1.0
+Flatline,0,0,0,,0.9641
+Valve closed,0,0,0,,1.0
+Source shortage,0,0,0,,1.0

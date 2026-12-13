@@ -8,8 +8,8 @@
 - [x] 6 Integrate API and persistence
 - [x] 7 Build operator interface
 - [x] 8 Integrate scenarios and maintenance
-- [ ] 9 Run tests and experiments
-- [ ] 10 Document and capture
+- [x] 9 Run tests and experiments
+- [x] 10 Document and capture
 - [ ] 11 Publish and verify GitHub
 - [ ] 12 Update submission after remote verification
-- [ ] 13 Record demo
+- [x] 13 Record demo

@@ -1,0 +1,251 @@
+{
+  "calibration": [
+    {
+      "method": "h=4, n=2",
+      "TP": 5,
+      "FP": 5,
+      "FN": 0,
+      "TN": 90,
+      "precision": 0.5,
+      "recall": 1.0,
+      "F1": 0.6667,
+      "falseRate": 0.0526,
+      "latency": 2.2,
+      "exactZones": 1.0
+    },
+    {
+      "method": "h=6, n=3",
+      "TP": 5,
+      "FP": 0,
+      "FN": 0,
+      "TN": 95,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "falseRate": 0.0,
+      "latency": 3.0,
+      "exactZones": 1.0
+    },
+    {
+      "method": "h=9, n=4",
+      "TP": 5,
+      "FP": 0,
+      "FN": 0,
+      "TN": 95,
+      "precision": 1.0,
+      "recall": 1.0,
+      "F1": 1.0,
+      "falseRate": 0.0,
+      "latency": 4.0,
+      "exactZones": 1.0
+    }
+  ],
+  "metrics": [
+    {
+      "method": "Fixed 4 L",
+      "TP": 60,
+      "FP": 40,
+      "FN": 10,
+      "TN": 890,
+      "precision": 0.6,
+      "recall": 0.8571,
+      "F1": 0.7059,
+      "falseRate": 0.043,
+      "latency": 1.7167,
+      "exactZones": 0.8333
+    },
+    {
+      "method": "Positive R",
+      "TP": 70,
+      "FP": 910,
+      "FN": 0,
+      "TN": 20,
+      "precision": 0.0714,
+      "recall": 1.0,
+      "F1": 0.1333,
+      "falseRate": 0.9785,
+      "latency": 1.0,
+      "exactZones": 0.0
+    },
+    {
+      "method": "Bound + CUSUM",
+      "TP": 60,
+      "FP": 10,
+      "FN": 10,
+      "TN": 920,
+      "precision": 0.8571,
+      "recall": 0.8571,
+      "F1": 0.8571,
+      "falseRate": 0.0108,
+      "latency": 3.0667,
+      "exactZones": 0.8333
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "Normal",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Leak 5",
+      "hits": 0,
+      "missed": 10,
+      "false": 0,
+      "latency": null,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Leak 10",
+      "hits": 10,
+      "missed": 0,
+      "false": 0,
+      "latency": 3.4,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Leak 15",
+      "hits": 10,
+      "missed": 0,
+      "false": 0,
+      "latency": 3.0,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Leak 20",
+      "hits": 10,
+      "missed": 0,
+      "false": 0,
+      "latency": 3.0,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Multiple leaks",
+      "hits": 20,
+      "missed": 0,
+      "false": 0,
+      "latency": 3.0,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Demand surge",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Overflow",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Noise",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 0.9615
+    },
+    {
+      "scenario": "Bias",
+      "hits": 0,
+      "missed": 0,
+      "false": 10,
+      "latency": null,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Drift",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 0.9679
+    },
+    {
+      "scenario": "Offline",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 0.9615
+    },
+    {
+      "scenario": "Missing",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 0.9872
+    },
+    {
+      "scenario": "Outage",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 0.5
+    },
+    {
+      "scenario": "Pump outage",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Intermittent",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Repair",
+      "hits": 10,
+      "missed": 0,
+      "false": 0,
+      "latency": 3.0,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Flatline",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 0.9641
+    },
+    {
+      "scenario": "Valve closed",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 1.0
+    },
+    {
+      "scenario": "Source shortage",
+      "hits": 0,
+      "missed": 0,
+      "false": 0,
+      "latency": null,
+      "completeness": 1.0
+    }
+  ],
+  "normalMAE_L": 1.25608,
+  "volumeMAPE": 0.00244,
+  "recovery": 1.0,
+  "before_L": 5.41195,
+  "after_L": 0.39129
+}

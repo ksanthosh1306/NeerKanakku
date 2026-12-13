@@ -21,5 +21,8 @@
     "recharts": "^3.11.3",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
   }
 }
